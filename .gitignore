@@ -1,3 +1,5 @@
-/Figures
+/Figures/*
+!/Figures/existing-note.png
+!/Figures/new-note.png
 /GIS
 /Writing
