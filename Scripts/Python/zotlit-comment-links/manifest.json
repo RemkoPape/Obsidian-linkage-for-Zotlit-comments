@@ -3,7 +3,8 @@
   "name": "ZotLit Comment Links",
   "version": "1.0.0",
   "minAppVersion": "1.15.1",
-  "description": "Type [[ in a ZotLit annotation comment to search your notes and insert a link.",
+  "description": "Link to your notes from ZotLit annotation comments, with autocomplete for note names and aliases.",
   "author": "Remko",
+  "authorUrl": "https://github.com/RemkoPape",
   "isDesktopOnly": true
 }

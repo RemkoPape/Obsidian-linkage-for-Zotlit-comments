@@ -1,75 +1,93 @@
-# Obsidian linkage for Zotlit comments
+# ZotLit Comment Links
 
-> An Obsidian plugin, **ZotLit Comment Links**, that adds `[[` autocomplete to the
-> annotation comments of ZotLit, so a comment on a PDF can link to your notes.
+Link to your notes from the comments you write on PDF annotations in
+[ZotLit](https://github.com/aidenlx/zotlit). Type `[[` in a comment, pick a note,
+and the link is inserted.
 
-It works in the comment popup of the PDF viewer and in the annotation sidebar.
-The plugin only reads your notes, and sends nothing off your computer. ZotLit
-saves the finished comment to Zotero as usual.
+This is an add-on for ZotLit, the plugin by [AidenLx](https://github.com/aidenlx)
+that brings your Zotero library, PDFs and annotations into Obsidian. It does nothing
+without ZotLit. It is an independent project, not affiliated with ZotLit, Zotero or
+Obsidian.
 
-## Install
+## Features
 
-Needs Obsidian 1.15.1 or newer on desktop, with ZotLit installed.
+- Works in the comment popup of ZotLit's PDF reader and in its annotation sidebar.
+- Finds notes by name or alias. Case and accents are ignored (`o` also finds `ø`),
+  and words can be in any order.
+- Adds the folder to the link when two notes share a name.
+- Can link to a note that does not exist yet.
+- Leaves out folders you choose.
 
-1. Copy the folder `Scripts\Python\zotlit-comment-links` (`main.js` and
-   `manifest.json`) into `<your vault>\.obsidian\plugins\`.
-2. Restart Obsidian, then turn on **ZotLit Comment Links** under
-   Settings → Community plugins.
+## Requirements
 
-There is no build step: `main.js` is the source.
+- Obsidian 1.15.1 or newer, on desktop.
+- ZotLit 2, installed and connected to Zotero. See
+  [Install ZotLit](https://zotlit.com/docs/install-zotlit).
+- Zotero 10 or newer, which ZotLit needs to save comments to Zotero.
 
-## Use
+## Installation
 
-Type `[[` in a ZotLit comment, followed by part of a note's name or alias.
+**From Obsidian**, once the plugin is listed in the community directory: go to
+**Settings → Community plugins → Browse**, search for "ZotLit Comment Links", then
+install and enable it.
+
+**Manually:**
+
+1. Download `main.js` and `manifest.json` from the
+   [latest release](https://github.com/RemkoPape/Obsidian-linkage-for-Zotlit-comments/releases/latest).
+2. Put both files in `<your vault>/.obsidian/plugins/zotlit-comment-links/`.
+3. Restart Obsidian and enable **ZotLit Comment Links** under
+   **Settings → Community plugins**.
+
+## Usage
+
+Type `[[` in a ZotLit comment, followed by part of a note's name or alias. The list
+shows the 8 best matches.
 
 | Key | Action |
 |---|---|
 | `↑` / `↓` | Move through the list |
 | `Enter` / `Tab` / click | Insert the link |
-| `Esc` | Close the list, and keep it closed for this link |
+| `Esc` | Close the list for this link |
 
-- **Search** ignores case and accents (`o` also finds `ø`), and matches words in
-  any order. The list shows the 8 best matches.
-- **Aliases** are inserted as `[[note|alias]]`.
-- **Notes that share a name** are inserted with their folder: `[[folder/note|note]]`.
-- **New notes**: if no name or alias matches exactly, the last row links to a note
-  that does not exist yet. The plugin does not create the note.
-- **After `|` or `#`** the list closes, so type display text and headings by hand.
+| You pick | Inserted link |
+|---|---|
+| A note | `[[note]]` |
+| An alias | `[[note\|alias]]` |
+| A note that shares its name with another | `[[folder/note\|note]]` |
+| The "new note" row, shown when nothing matches exactly | `[[what you typed]]` (the note itself is not created) |
+
+The list closes after `|` or `#`, so type display text and headings by hand.
 
 ## Settings
 
-**Folders to leave out**: notes in these folders, and their subfolders, do not show
-in the list. Give paths from the top of the vault, separated by commas. The default is
-`5. Calendar, templates, Private`; change it to fit your own vault.
+**Folders to leave out**: notes in these folders and their subfolders are not
+suggested. Give paths from the top of the vault, separated by commas. The default is
+`5. Calendar, templates, Private`; change it to fit your vault.
 
-## Limitation
+## Privacy
 
-The plugin finds comment boxes by an internal ZotLit label
-(`zt-field-editor-label-`). If the list stops appearing after a ZotLit update,
-check the `EDITOR` line at the top of `main.js` first.
+The plugin makes no network requests, collects no data and does not access files
+outside your vault. It reads note names and aliases, and inserts the link you pick
+into the open comment. ZotLit then saves the comment to Zotero as usual.
 
-## Project workspace
+## Troubleshooting
 
-Double-click `Scripts\Python\Open workspace.bat` to open the project in VS Code.
-Run `python project_paths.py --list` in `Scripts\Python` to see all project paths.
+**The list does not appear.** Check that ZotLit is enabled and that you are typing in
+an annotation comment. If it stopped after a ZotLit update, ZotLit may have changed
+its comment box, which this plugin finds by an internal label. Please
+[open an issue](https://github.com/RemkoPape/Obsidian-linkage-for-Zotlit-comments/issues)
+with your ZotLit version.
 
-This README lives in the project root. A copy is kept at the top of the git
-repository so GitHub shows it too; the two are synced automatically on every
-commit and pull (or run `python project_paths.py --sync-readme`).
+For problems with ZotLit itself, see the [ZotLit documentation](https://zotlit.com/docs)
+or [forum](https://forum.zotlit.com/).
 
-## Folder structure
+## Development
 
-- `Data\Raw`: original data, never edited
-- `Data\Processed`: data made from Raw
-- `Figures`: plots and maps for reports
-- `GIS`: ArcGIS / QGIS projects
-- `Outputs`: final products
-- `Scripts`: Python, R, MATLAB and GIS scripts
-- `Writing`: reports, presentations, admin
+There is no build step: the source is
+[main.js](Scripts/Python/zotlit-comment-links/main.js), in plain JavaScript.
 
-## Changelog
+## Credits
 
-| Date | Change |
-|---|---|
-| 2026-12-25 | Project created. |
-| 2026-12-25 | README describes the ZotLit Comment Links plugin (1.0.0). |
+Thanks to AidenLx for [ZotLit](https://zotlit.com), which this plugin builds on. No
+ZotLit code is included here.
