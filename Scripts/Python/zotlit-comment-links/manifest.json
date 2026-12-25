@@ -1,0 +1,9 @@
+{
+  "id": "zotlit-comment-links",
+  "name": "ZotLit Comment Links",
+  "version": "1.0.0",
+  "minAppVersion": "1.15.1",
+  "description": "Type [[ in a ZotLit annotation comment to search your notes and insert a link.",
+  "author": "Remko",
+  "isDesktopOnly": true
+}

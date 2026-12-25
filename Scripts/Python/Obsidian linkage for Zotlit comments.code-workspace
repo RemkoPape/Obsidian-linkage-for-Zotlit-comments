@@ -1,0 +1,35 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../..",
+			"name": "Obsidian linkage for Zotlit comments (project root)"
+		},
+		{
+			"path": "../../Data"
+		},
+		{
+			"path": "../../Figures"
+		},
+		{
+			"path": "../../GIS"
+		},
+		{
+			"path": "../../Outputs"
+		},
+		{
+			"path": "../../Writing"
+		}
+	],
+	"settings": {
+		"files.exclude": {
+			"Data": true,
+			"Figures": true,
+			"GIS": true,
+			"Outputs": true,
+			"Writing": true
+		}
+	}
+}
